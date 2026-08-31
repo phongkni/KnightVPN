@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildToolsPath)\Microsoft.Common.props" Condition="Exists('$(MSBuildToolsPath)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7D88C99A-A820-4CC7-A3B1-7A928F310001}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>KnightVPN.Protocol</RootNamespace>
+    <AssemblyName>KnightVPN.Protocol</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols><DebugType>full</DebugType><Optimize>false</Optimize><OutputPath>bin\Debug\</OutputPath><DefineConstants>DEBUG;TRACE</DefineConstants><PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType><Optimize>true</Optimize><OutputPath>bin\Release\</OutputPath><DefineConstants>TRACE</DefineConstants><PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="KerioProtocol.cs" />
+    <Compile Include="KerioTlsConnection.cs" />
+    <Compile Include="KerioProbe.cs" />
+    <Compile Include="KerioAuthentication.cs" />
+    <Compile Include="KerioIpConfigRequest.cs" />
+    <Compile Include="KerioPhase3ConfigDiscovery.cs" />
+    <Compile Include="KerioUdpSecretHandshake.cs" />
+    <Compile Include="KerioPhase4UdpDiscovery.cs" />
+    <Compile Include="KerioAesGcmCng.cs" />
+    <Compile Include="KerioUdpDataProtocol.cs" />
+    <Compile Include="KerioUdpSession.cs" />
+    <Compile Include="KerioPhase5CryptoDiscovery.cs" />
+    <Compile Include="KerioEncryptedProbe.cs" />
+    <Compile Include="KerioPhase6EncryptedProbe.cs" />
+    <Compile Include="WindowsArchitectureInfo.cs" />
+    <Compile Include="WintunNative.cs" />
+    <Compile Include="WintunAdapter.cs" />
+    <Compile Include="WindowsTunnelConfigurator.cs" />
+    <Compile Include="KerioUdpDataChannel.cs" />
+    <Compile Include="KerioPhase7WintunTunnel.cs" />
+    <Compile Include="KerioSequenceWindow.cs" />
+    <Compile Include="KerioPhase8PersistentTunnel.cs" />
+    <Compile Include="WindowsKerioRouteManager.cs" />
+    <Compile Include="KerioPhase9RoutedTunnel.cs" />
+    <Compile Include="WindowsKerioDnsManager.cs" />
+    <Compile Include="KerioDnsTester.cs" />
+    <Compile Include="KerioPhase10DnsTunnel.cs" />
+    <Compile Include="KerioCipherSet.cs" />
+    <Compile Include="KerioKeyChangeRequest.cs" />
+    <Compile Include="KerioPhase11RekeyTunnel.cs" />
+    <Compile Include="KerioPhase12StableTunnel.cs" />
+    <Compile Include="KnightVpnServiceContract.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
